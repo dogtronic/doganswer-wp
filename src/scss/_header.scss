@@ -1,0 +1,500 @@
+@use "variables" as *;
+@use "sass:color";
+
+.site-header {
+  animation: fadeIn 0.5s 0.3s ease-out forwards;
+  opacity: 0;
+  position: fixed;
+  top: var(--box-bar-h, 0px);
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  z-index: 100;
+  height: 90px;
+
+  &.is-menu-open {
+    .site-header-nav {
+      filter: none;
+
+      &:before {
+        background-color: $color-beige-light;
+        clip-path: none;
+      }
+    }
+
+    .site-header-nav-hamburger .bars {
+      background-color: $color-dark;
+    }
+
+    .site-header-mobile {
+      visibility: visible;
+      pointer-events: auto;
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+        opacity $nav-transition,
+        transform $nav-transition,
+        visibility 0s linear 0s;
+
+      .site-header-mobile-menu-item {
+        opacity: 1;
+        transform: translateY(0);
+
+        @for $i from 1 through 6 {
+          &:nth-child(#{$i}) {
+            transition-delay: #{0.06 + ($i - 1) * 0.05}s;
+          }
+        }
+      }
+
+      .site-header-mobile-actions {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 0.28s;
+      }
+    }
+  }
+
+  &-nav {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 90px;
+    max-width: calc($max-width - $spacing-lg * 2);
+
+    padding: 0 $spacing-xs;
+
+    @media #{$min-md} {
+      padding: 0 $spacing-md;
+    }
+
+    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.05));
+
+    &:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: $color-white;
+      clip-path: polygon(
+        $corner 0%,
+        100% 0,
+        100% calc(100% - #{$corner}),
+        calc(100% - #{$corner}) 100%,
+        0 100%,
+        0% $corner
+      );
+      transition:
+        background-color $nav-transition,
+        clip-path $nav-transition;
+    }
+
+    &-logo {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 123px;
+      min-width: 123px;
+      height: auto;
+
+      [fill="#DDE2FF"] {
+        fill: #fefefe;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    &-menu {
+      display: none;
+    }
+
+    &-actions {
+      position: relative;
+      z-index: 2;
+      margin-left: auto;
+      margin-right: 16px;
+
+      &-login,
+      &-register {
+        display: none;
+      }
+    }
+
+    &-hamburger {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+
+      z-index: 12;
+      background-color: transparent;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 24px;
+      width: 34px;
+      transition: $hamburger-transition;
+
+      &.expanded {
+        transition-duration: 0.5s;
+        transform: rotate(180deg);
+
+        .bars {
+          position: absolute;
+          transition-duration: 0.5s;
+        }
+
+        #bar2 {
+          transform: scaleX(0);
+          transition-duration: 0.5s;
+        }
+
+        #bar1 {
+          width: 100%;
+          transform: rotate(45deg);
+          transition-duration: 0.5s;
+        }
+
+        #bar3 {
+          width: 100%;
+          transform: rotate(-45deg);
+          transition-duration: 0.5s;
+        }
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: calc(100% + 20px);
+        aspect-ratio: 1 / 1;
+        height: auto;
+        border: 1px solid #e0e0e0;
+        border-radius: 50px;
+        -webkit-backdrop-filter: blur(45px);
+        backdrop-filter: blur(45px);
+        opacity: 0;
+        transform: scale3d(1.2, 1.2, 1);
+        transition: $nav-blur-transition;
+        will-change: opacity, transform;
+      }
+
+      &:hover {
+        &::after {
+          opacity: 1;
+          transform: scale3d(1, 1, 1);
+        }
+      }
+
+      .bars {
+        width: 100%;
+        height: 2px;
+        background-color: $color-primary;
+        border-radius: 2px;
+      }
+
+      #bar2 {
+        transition-duration: 0.8s;
+      }
+
+      #bar1,
+      #bar3 {
+        width: 70%;
+      }
+    }
+  }
+}
+
+.site-header-mobile {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100dvh;
+  padding: calc(90px + $spacing-sm + var(--box-bar-h, 0px)) $spacing-xs
+    calc($spacing-md + env(safe-area-inset-bottom));
+  background-color: $color-beige-light;
+
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-16px);
+  transition:
+    opacity $nav-transition,
+    transform $nav-transition,
+    visibility 0s linear $nav-transition;
+
+  @media #{$min-md} {
+    padding-left: $spacing-md;
+    padding-right: $spacing-md;
+  }
+
+  &-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    list-style: none;
+    margin: 0;
+
+    &-item {
+      opacity: 0;
+      transform: translateY(12px);
+      transition:
+        opacity 0.3s cubic-bezier(0.165, 0.84, 0.44, 1),
+        transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+      @for $i from 1 through 6 {
+        &:nth-child(#{$i}) {
+          transition-delay: #{(6 - $i) * 0.03}s;
+        }
+      }
+
+      &-link {
+        font-family: $ff-body;
+        font-size: var(--fs-body-xl);
+        font-weight: $fw-medium;
+        line-height: 1.2;
+        color: $color-dark;
+        text-decoration: none;
+      }
+    }
+  }
+
+  &-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    padding-top: $spacing-sm;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.3s cubic-bezier(0.165, 0.84, 0.44, 1),
+      transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    transition-delay: 0s;
+
+    .btn {
+      width: 100%;
+      justify-content: center;
+      padding: 14px 16px;
+    }
+  }
+}
+
+@media #{$min-xl} {
+  .site-header {
+    height: 150px;
+    padding: $spacing-md $spacing-lg;
+
+    &-nav {
+      height: 100%;
+
+      &-logo {
+        width: 183px;
+        min-width: 183px;
+      }
+
+      &-menu {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        gap: 30px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        &-item {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 100%;
+
+          &-link {
+            font-size: var(--fs-body-lg);
+            font-weight: $fw-medium;
+            font-family: $ff-body;
+            text-decoration: none;
+            color: color.adjust($color-dark, $lightness: 20%);
+          }
+        }
+      }
+
+      &-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 0;
+        &-login,
+        &-register {
+          display: block;
+        }
+        &-login-mobile {
+          display: none;
+        }
+      }
+
+      &-hamburger {
+        display: none;
+      }
+    }
+
+    &-mobile {
+      display: none;
+    }
+  }
+}
+
+body.is-menu-open {
+  overflow: hidden;
+}
+
+// Plakietka „Nowość” przy pozycji menu. Włącza ją klasa CSS „new” nadana
+// pozycji w WP adminie (Wygląd → Menu → Klasy CSS).
+.site-header-nav-menu-item.new .site-header-nav-menu-item-link::after,
+.site-header-mobile-menu-item.new .site-header-mobile-menu-item-link::after {
+  content: "Nowość";
+  padding: 3px 6px;
+  background: #e5252a; // ta sama czerwień co naklejka „Nowość” w hero Boxa
+  color: $color-white;
+  font-family: $ff-body;
+  font-size: 10px;
+  font-weight: $fw-semibold;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+// Desktop: nad prawym końcem nazwy, żeby nie rozpychać menu.
+.site-header-nav-menu-item.new .site-header-nav-menu-item-link::after {
+  position: absolute;
+  bottom: 100%;
+  left: 100%;
+  margin: 0 0 -1px -12px;
+}
+
+// Menu mobilne: obok nazwy.
+.site-header-mobile-menu-item.new .site-header-mobile-menu-item-link::after {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+// ===== Pasek przedsprzedaży Doginvoice Box nad nagłówkiem (header.php) =====
+// Klasę has-box-bar nadaje doginvoice_body_classes(), dopóki trwa przedsprzedaż.
+// --box-bar-h przesuwa nagłówek, menu mobilne i treść strony o wysokość paska.
+body.has-box-bar {
+  --box-bar-h: 44px;
+  padding-top: var(--box-bar-h);
+
+  // Na stronach Boxa pasek byłby powtórzeniem.
+  &.page-box,
+  &.page-template-page-doginvoice-box-dziekujemy {
+    --box-bar-h: 0px;
+
+    .box-bar {
+      display: none;
+    }
+  }
+}
+
+.box-bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 101;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 $spacing-xs;
+  background: $color-dark;
+  color: $color-white;
+  font-size: 13px;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+
+  @media #{$min-md} {
+    font-size: 14px;
+  }
+
+  &-badge {
+    padding: 4px 8px;
+    background: $color-primary;
+    color: $color-dark;
+    font-family: $ff-special;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  &-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    strong {
+      font-weight: 600;
+    }
+
+    &-long {
+      display: none;
+
+      @media #{$min-lg} {
+        display: inline;
+      }
+    }
+  }
+
+  &-link {
+    color: $color-primary;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &:hover .box-bar-link {
+    text-decoration: none;
+  }
+}
+
+// Link „Przejdź do treści”: widoczny dopiero po wejściu klawiszem Tab.
+.skip-link:focus {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 12px 16px;
+  clip-path: none;
+  background: $color-dark;
+  color: $color-white;
+}

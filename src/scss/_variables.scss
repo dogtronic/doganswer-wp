@@ -1,0 +1,123 @@
+@use "sass:map";
+
+// Colors
+$color-dark: rgba(23, 23, 23, 1);
+// 0.85 zamiast 0.8: kontrast tekstu na beżowym tle powyżej 4,5:1 (WCAG AA).
+// Szary z lekkim fioletowym odcieniem (w motywie Doginvoice był zielonkawy: 78, 86, 78).
+$color-grey: rgba(74, 73, 90, 0.85);
+$color-white: rgba(255, 255, 255, 1);
+// Tło strony: prawie biały z chłodnym, fioletowym odcieniem. W motywie Doginvoice był to
+// ciepły beż (248, 247, 241), który obok fioletu wyglądał na żółtozielony. Nazwa zmiennej została.
+$color-beige-light: rgba(246, 245, 250, 1);
+
+// Kolor akcentu: fiolet z logo Doganswer (#5247FF). W szablonach przyciski i plakietki
+// nadal nazywają się color="green" i .badge--green (nazwy z motywu Doginvoice).
+$color-primary: rgba(82, 71, 255, 1);
+$color-primary-dark: rgba(59, 49, 217, 1);
+$color-primary-light: rgba(221, 226, 255, 1); // jasny kolor liter w logo
+$color-light-green: rgba(97, 86, 248, 0);
+$color-water-green: rgba(203, 200, 246, 0);
+
+$color-stars: rgba(255, 204, 0, 1);
+
+$gradient-dark-center: radial-gradient(
+  36.56% 50% at 49.17% 50%,
+  #100c45 0%,
+  #0a0a0a 100%
+);
+$gradient-dark-top: radial-gradient(
+  100% 192.38% at 100% 0%,
+  #100c45 0%,
+  #0a0a0a 37.5%
+);
+
+// Transitions
+$button-transition: 0.5s ease;
+$hamburger-transition: 0.3s ease;
+$hamburger-line-transition: 0.3s ease;
+$nav-transition: 0.45s cubic-bezier(0.165, 0.84, 0.44, 1);
+$nav-blur-transition:
+  opacity 0.55s cubic-bezier(0.165, 0.84, 0.44, 1),
+  transform 0.7s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+// Spacings
+$spacing-xs: 16px;
+$spacing-sm: 24px;
+$spacing-md: 32px;
+$spacing-lg: 64px;
+$spacing-xl: 96px;
+$spacing-xxl: 130px;
+
+// Other
+$header-height: 150px;
+$max-width: 1600px;
+$corner: 10px;
+$btn-transition: 0.3s ease;
+
+// Font Family
+$ff-heading: "Inter", sans-serif;
+$ff-body: "Inter", sans-serif;
+$ff-special: "JetBrains Mono", monospace;
+$ff-funnel: "Funnel", sans-serif;
+
+// Font Weights
+$fw-bold: 700;
+$fw-semibold: 600;
+$fw-medium: 500;
+$fw-regular: 400;
+$fw-light: 300;
+
+// Font Sizes
+$font-sizes: (
+  "h1": (
+    mobile: 42px,
+    desktop: 72px,
+  ),
+  "h2": (
+    mobile: 34px,
+    desktop: 52px,
+  ),
+  "h3": (
+    mobile: 28px,
+    desktop: 34px,
+  ),
+  "h4": (
+    mobile: 20px,
+    desktop: 26px,
+  ),
+  "body-xl": (
+    mobile: 18px,
+    desktop: 20px,
+  ),
+  "body-lg": (
+    mobile: 16px,
+    desktop: 18px,
+  ),
+  "body-md": (
+    mobile: 15px,
+    desktop: 16px,
+  ),
+  "body-sm": (
+    mobile: 13px,
+    desktop: 15px,
+  ),
+  "body-xs": (
+    mobile: 11px,
+    desktop: 13px,
+  ),
+);
+
+// Media Queries
+$min-xxl: "(min-width: 1440px)";
+$min-xl: "(min-width: 1280px)";
+$min-lg: "(min-width: 1024px)";
+$min-md: "(min-width: 768px)";
+$min-sm: "(min-width: 640px)";
+$min-xs: "(min-width: 480px)";
+
+$max-xxl: "(max-width: 1439px)";
+$max-xl: "(max-width: 1279px)";
+$max-lg: "(max-width: 1023px)";
+$max-md: "(max-width: 767px)";
+$max-sm: "(max-width: 639px)";
+$max-xs: "(max-width: 479px)";

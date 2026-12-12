@@ -1,0 +1,365 @@
+@use "variables" as *;
+
+// Sekcja „Aplikacja mobilna” na stronie głównej (template-parts/front-page/app.php).
+// Telefony są narysowane w CSS: rozmiary wewnątrz liczone w em od font-size
+// telefonu, więc cały ekran skaluje się jedną wartością.
+.app-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-lg;
+  align-items: center;
+  padding: $spacing-xl $spacing-xs;
+
+  @media #{$min-lg} {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: $spacing-xl;
+    padding: $spacing-xxl $spacing-lg;
+  }
+
+  &-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-sm;
+    max-width: 560px;
+  }
+
+  &-title {
+    color: $color-dark;
+  }
+
+  &-description {
+    color: $color-grey;
+  }
+
+  &-points {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: $color-dark;
+
+    li {
+      position: relative;
+      padding-left: 28px;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0.3em;
+        left: 0;
+        width: 16px;
+        height: 16px;
+        background: $color-primary;
+        clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: calc(0.3em + 4px);
+        left: 4px;
+        width: 8px;
+        height: 5px;
+        border-left: 1.5px solid $color-white;
+        border-bottom: 1.5px solid $color-white;
+        transform: rotate(-45deg);
+      }
+    }
+  }
+
+  &-stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: $spacing-xs;
+  }
+
+  &-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    min-height: 470px;
+    padding: $spacing-sm 0;
+    font-size: 8.5px;
+
+    @media #{$min-sm} {
+      min-height: 600px;
+      font-size: 12px;
+    }
+
+    // Poświata jak w hero.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 4% -4%;
+      background: radial-gradient(
+        ellipse 50% 50% at center,
+        #5247ff 0,
+        #8f7bff 30%,
+        #e4ddfb 65%,
+        rgba(246, 245, 250, 0) 100%
+      );
+      opacity: 0.45;
+      pointer-events: none;
+    }
+  }
+}
+
+.app-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 22px 8px 18px;
+  background: $color-dark;
+  color: $color-white;
+  text-decoration: none;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background: $color-primary;
+    color: $color-white;
+  }
+
+  &-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+  }
+
+  &-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  &-caption {
+    font-size: 11px;
+    opacity: 0.7;
+  }
+
+  &-name {
+    font-size: 17px;
+    font-weight: $fw-medium;
+  }
+}
+
+.app-phone {
+  position: relative;
+  width: 24em;
+  height: 49em;
+  padding: 0.8em;
+  border-radius: 3.6em;
+  background: $color-dark;
+  box-shadow: 0 2.5em 5em rgba(23, 23, 23, 0.22);
+
+  // Telefony zachodzą na siebie: tylny chowa prawą krawędź pod przednim.
+  &--back {
+    margin-right: -9em;
+    transform: rotate(-5deg);
+  }
+
+  &--front {
+    z-index: 1;
+    transform: translateY(3.5em) rotate(4deg);
+  }
+
+  &-screen {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    height: 100%;
+    padding: 1.2em 1.4em;
+    border-radius: 2.9em;
+    background: $color-beige-light;
+    overflow: hidden;
+    color: $color-dark;
+    font-family: $ff-body;
+    line-height: 1.4;
+  }
+
+  &-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1em;
+    font-weight: $fw-semibold;
+  }
+
+  &-island {
+    width: 6.5em;
+    height: 1.9em;
+    border-radius: 1em;
+    background: $color-dark;
+  }
+
+  &-signal {
+    width: 1.8em;
+    height: 0.9em;
+    border-radius: 0.3em;
+    background: $color-dark;
+  }
+
+  &-back-link {
+    color: $color-primary;
+    font-size: 1.1em;
+    font-weight: $fw-medium;
+  }
+
+  &-heading {
+    font-size: 1.9em;
+    font-weight: $fw-medium;
+    letter-spacing: -0.02em;
+  }
+
+  &-meta {
+    margin-top: -0.8em;
+    color: $color-grey;
+    font-size: 1em;
+  }
+}
+
+.app-calls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-call {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.2em 0.8em;
+  padding: 1em 1.1em;
+  border-radius: 1.2em;
+  background: $color-white;
+
+  &-who {
+    font-size: 1.1em;
+    font-weight: $fw-medium;
+  }
+
+  &--new &-who::before {
+    content: "";
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-right: 0.5em;
+    border-radius: 50%;
+    background: $color-primary;
+    vertical-align: 0.1em;
+  }
+
+  &-when {
+    color: $color-grey;
+    font-size: 0.9em;
+  }
+
+  &-summary {
+    grid-column: 1 / -1;
+    color: $color-grey;
+    font-size: 1em;
+  }
+}
+
+.app-card {
+  padding: 1.1em 1.2em;
+  border-radius: 1.2em;
+  background: $color-primary;
+  color: $color-white;
+
+  &-label {
+    margin-bottom: 0.5em;
+    font-family: $ff-special;
+    font-size: 0.8em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  &-text {
+    font-size: 1.05em;
+  }
+
+  &--plain {
+    flex: 1;
+    background: $color-white;
+    color: $color-dark;
+  }
+}
+
+.app-player {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  padding: 0.8em 1.1em;
+  border-radius: 1.2em;
+  background: $color-white;
+
+  &-play {
+    position: relative;
+    flex-shrink: 0;
+    width: 2.8em;
+    height: 2.8em;
+    border-radius: 50%;
+    background: $color-dark;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 54%;
+      transform: translate(-50%, -50%);
+      border-style: solid;
+      border-width: 0.5em 0 0.5em 0.8em;
+      border-color: transparent transparent transparent $color-white;
+    }
+  }
+
+  &-wave {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.25em;
+    height: 2.4em;
+
+    i {
+      flex: 1;
+      border-radius: 1em;
+      background: rgba($color-dark, 0.18);
+
+      &.is-played {
+        background: $color-primary;
+      }
+    }
+  }
+
+  &-time {
+    color: $color-grey;
+    font-family: $ff-special;
+    font-size: 0.9em;
+  }
+}
+
+.app-line {
+  margin-bottom: 0.7em;
+  color: $color-grey;
+  font-size: 0.95em;
+
+  span {
+    display: block;
+    color: $color-dark;
+    font-size: 0.85em;
+    font-weight: $fw-semibold;
+  }
+
+  &--agent span {
+    color: $color-primary;
+  }
+}

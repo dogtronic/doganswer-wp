@@ -1,0 +1,266 @@
+@use "variables" as *;
+
+.hero {
+  animation: fadeIn 0.5s 0.3s ease-out forwards;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0 $spacing-xs;
+  margin-top: 150px;
+
+  @media #{$min-xs} {
+    // margin-top: 120px;
+    margin-top: 170px;
+  }
+
+  @media #{$min-xl} {
+    padding: 0 $spacing-lg;
+    // margin-top: 150px;
+    margin-top: 200px;
+  }
+
+  &-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    &-title {
+      color: $color-dark;
+      text-align: center;
+      margin-bottom: $spacing-sm;
+    }
+
+    &-subtitle {
+      color: $color-grey;
+      text-align: center;
+
+      // Ręczny podział wiersza ma sens dopiero na szerokim ekranie.
+      br {
+        @media #{$max-md} {
+          display: none;
+        }
+      }
+    }
+
+    &-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 16px;
+      margin-top: $spacing-sm;
+
+      @media #{$min-xs} {
+        flex-direction: row;
+        gap: 24px;
+      }
+
+      @media #{$min-md} {
+        margin-top: $spacing-lg;
+      }
+
+      &-button {
+        width: 100%;
+      }
+    }
+  }
+
+  &-middle {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: $spacing-md;
+
+    height: 0;
+
+    @media #{$min-md} {
+      margin-top: $spacing-lg;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      left: 50%;
+      -webkit-transform: translate(-50%, -30%);
+      transform: translate(-50%, -30%);
+      width: 100vw;
+      max-width: 3000px;
+      aspect-ratio: 1/1;
+      transform-origin: center center;
+      // Poświata: w środku fiolet z logo, dalej liliowy. Sam fiolet rozmyty
+      // od razu w beż tła dawał szarawy odcień.
+      background: radial-gradient(
+        ellipse 40% 30% at center,
+        #5247ff 0,
+        #8f7bff 30%,
+        #e4ddfb 65%,
+        rgb(246, 245, 250) 100%
+      );
+      opacity: 0.6;
+      max-width: 1600px;
+
+      @media #{$max-md} {
+        transform: translate(-50%, -24%);
+        background: radial-gradient(
+          ellipse 80% 45% at center,
+          #5247ff 0,
+          #8f7bff 30%,
+          #e4ddfb 65%,
+          rgb(246, 245, 250) 100%
+        );
+      }
+    }
+
+    &-text {
+      font-weight: $fw-bold;
+      word-spacing: -0.2em;
+      color: $color-dark;
+      text-align: center;
+
+      opacity: 0;
+    }
+
+    &-caption {
+      color: $color-grey;
+      text-align: center;
+      opacity: 0;
+    }
+  }
+
+  &-media {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin-top: $spacing-sm;
+
+    @media #{$min-md} {
+      margin-top: 0;
+    }
+
+    // Do 680px (sm) pokazujemy statyczny obrazek zamiast animacji GSAP
+    &-mobile {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 auto;
+
+      @media #{$min-md} {
+        display: none;
+      }
+    }
+
+    &-desktop {
+      display: none;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1320 / 626;
+
+      @media #{$min-md} {
+        display: block;
+        animation: fadeIn 0.5s 0.3s ease-out forwards;
+      }
+    }
+
+    &-main {
+      position: absolute;
+      z-index: 1;
+      top: 11%; // ok.80px
+      left: 50%;
+      width: 80.21%;
+      min-width: 320px;
+      transform: translateX(-50%);
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    &-screen {
+      position: absolute;
+      z-index: 2;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 50%;
+        height: 50%;
+        box-shadow: 0 0 100px 33px rgba(0, 0, 0, 0.03);
+      }
+
+      &--1 {
+        top: 25.92%; // 162.26px
+        right: 0.27%; // 3.6px
+        width: 17.27%;
+        min-width: 200px;
+      }
+
+      &--2 {
+        top: 56.37%; // 352.9px
+        right: 0.58%; // 7.62px
+        width: 17.27%;
+        min-width: 200px;
+      }
+
+      &--3 {
+        bottom: 0; // 0
+        left: 0; // 0
+        width: 26.14%;
+        min-width: 250px;
+      }
+
+      &--4 {
+        top: 0.26%; // 1.6px
+        right: 5.08%; // 67px
+        width: 17.27%;
+        min-width: 180px;
+      }
+
+      &--5 {
+        top: -2%;
+        left: 0.15%; // 2px
+        width: 18.03%; // 238px
+        min-width: 200px;
+      }
+
+      // Doginvoice Box: wycięte zdjęcie produktu, po lewej między ekranami 5 i 3
+      &--box {
+        top: 24%;
+        left: 2.5%;
+        width: 16.5%;
+        min-width: 180px;
+
+        // Cień po kształcie urządzenia zamiast prostokątnego z ::before
+        &::before {
+          content: none;
+        }
+
+        img {
+          filter: drop-shadow(0 24px 28px rgba(0, 0, 0, 0.18));
+        }
+      }
+    }
+  }
+}
