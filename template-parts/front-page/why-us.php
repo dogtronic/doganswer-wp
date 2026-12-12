@@ -1,15 +1,12 @@
 <?php
 /**
- * Front page section: „Znasz to?” (w szablonie Doginvoice: Dlaczego DogInvoice?)
+ * Front page section: „Znasz to?”
  *
  * Opcjonalny akapit pod tytułem: pole why_us_description.
  *
  * Icons come from the "Ikona" image field per row (SVG uploads enabled in
  * inc/template-functions.php) — see inc/acf-fields.php,
  * doginvoice_acf_why_us_fields().
- *
- * Z $args['accountant'] pod kafelkami pojawia się tabela „Co robi księgowa,
- * a co pokazuje Doginvoice” (template-parts/front-page/accountant.php).
  *
  * @package doginvoice
  */
@@ -71,10 +68,4 @@ $why_us_items_count = count( (array) get_field( 'why_us_items' ) );
           </li>
         <?php endwhile; ?>
       </ul>
-
-      <?php
-      if ( ! empty( $args['accountant'] ) ) {
-        get_template_part( 'template-parts/front-page/accountant', null, array( 'embedded' => true ) );
-      }
-      ?>
     </section>

@@ -180,33 +180,6 @@ require get_template_directory() . '/inc/acf-fields.php';
 require get_template_directory() . '/inc/doganswer.php';
 
 /**
- * Changelog post type and page (template-changelog.php).
- */
-require get_template_directory() . '/inc/changelog.php';
-
-/**
- * Doginvoice Box: Open Graph landing page'a urządzenia.
- */
-require get_template_directory() . '/inc/box.php';
-
-/**
- * Landingi kampanii reklamowych: typ treści „Landingi” i pola ACF.
- */
-require get_template_directory() . '/inc/landing.php';
-require get_template_directory() . '/inc/landing-signup.php';
-
-/**
- * Podstrony Cennik i Integracje, profile w danych strukturalnych.
- */
-require get_template_directory() . '/inc/subpages.php';
-
-/**
- * Plik llms.txt dla czatów AI.
- */
-require get_template_directory() . '/inc/llms.php';
-require get_template_directory() . '/inc/glossary.php';
-
-/**
  * Implement the Custom Header feature.
  */
 require get_template_directory() . '/inc/custom-header.php';
@@ -276,14 +249,6 @@ add_filter('use_block_editor_for_post_type', function ($use_block_editor, $post_
 }, 10, 2);
 
 
-add_filter('body_class', function ($classes) {
-	if (is_page_template('page-ksef-template.php')) {
-		$classes[] = 'single';
-		$classes[] = 'single-post';
-		$classes[] = 'ksef-cluster'; // własny hak na przyszłe style klastra
-	}
-	return $classes;
-});
 
 
 //============================================================
@@ -505,9 +470,7 @@ function doginvoice_page_heading( $post_id = null ) {
  * Breadcrumb trail for posts and pages.
  */
 function doginvoice_breadcrumbs() {
-	$glossary_archive = is_post_type_archive( 'ksef_term' );
-
-	if ( ! $glossary_archive && ! is_singular( array( 'post', 'page', 'ksef_term' ) ) ) {
+	if ( ! is_singular( array( 'post', 'page' ) ) ) {
 		return;
 	}
 
@@ -518,18 +481,13 @@ function doginvoice_breadcrumbs() {
 		),
 	);
 
-	if ( is_singular( 'ksef_term' ) ) {
-		$crumbs[] = array(
-			'label' => 'Słowniczek KSeF',
-			'url'   => doginvoice_glossary_url(),
-		);
-	} elseif ( is_singular( 'post' ) ) {
+	if ( is_singular( 'post' ) ) {
 		$blog_id  = doginvoice_blog_page_id();
 		$crumbs[] = array(
 			'label' => $blog_id ? get_the_title( $blog_id ) : 'Blog',
 			'url'   => doginvoice_blog_url(),
 		);
-	} elseif ( ! $glossary_archive ) {
+	} else {
 		foreach ( array_reverse( get_post_ancestors( get_the_ID() ) ) as $ancestor_id ) {
 			$crumbs[] = array(
 				'label' => get_the_title( $ancestor_id ),
@@ -539,7 +497,7 @@ function doginvoice_breadcrumbs() {
 	}
 
 	$crumbs[] = array(
-		'label' => $glossary_archive ? 'Słowniczek KSeF' : get_the_title(),
+		'label' => get_the_title(),
 	);
 
 	echo '<nav class="breadcrumbs" aria-label="Okruszki"><ol>';
@@ -738,7 +696,7 @@ function doginvoice_ensure_blog_page() {
 		update_field( 'field_doginvoice_blog_page_badge', 'Wiedza', $inserted );
 		update_field(
 			'field_doginvoice_blog_page_lead',
-			'Poradniki o fakturach, KSeF i automatyzacji, które da się wdrożyć od razu.',
+			'',
 			$inserted
 		);
 	}
@@ -765,7 +723,7 @@ function doginvoice_hide_default_page_editor() {
 
 	$template = get_page_template_slug( $post_id );
 
-	if ( '' === $template || 'default' === $template || 'template-blog.php' === $template || 'template-contact.php' === $template || 'template-changelog.php' === $template || 'template-pricing.php' === $template || 'template-integrations.php' === $template ) {
+	if ( '' === $template || 'default' === $template || 'template-blog.php' === $template || 'template-contact.php' === $template ) {
 		remove_post_type_support( 'page', 'editor' );
 	}
 }

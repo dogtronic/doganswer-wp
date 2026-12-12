@@ -1,0 +1,134 @@
+@use "variables" as *;
+
+// Wspólne klocki sekcji strony głównej: odstępy sekcji, nagłówek sekcji
+// i ponumerowane kroki („Jak to działa”, template-parts/front-page/how.php).
+
+$lp-dark: #0a0a0a;
+$lp-line: rgba(23, 23, 23, 0.1);
+
+@mixin lp-cut($size: 20px) {
+  clip-path: polygon(
+    $size 0%,
+    100% 0,
+    100% calc(100% - #{$size}),
+    calc(100% - #{$size}) 100%,
+    0 100%,
+    0% $size
+  );
+}
+
+// ===== Odstępy sekcji i nagłówek sekcji =====
+.lp-section {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: $spacing-lg $spacing-xs;
+
+  @media #{$min-md} {
+    padding: 80px $spacing-md;
+  }
+
+  @media #{$min-lg} {
+    padding: $spacing-xl $spacing-lg;
+  }
+
+  // Dwie sekcje na beżowym tle pod rząd: jeden odstęp zamiast dwóch.
+  & + & {
+    padding-top: 0;
+  }
+}
+
+.lp-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: 48px;
+  text-align: center;
+
+  @media #{$min-md} {
+    margin-bottom: $spacing-lg;
+  }
+
+  &-title {
+    max-width: 18em;
+    color: $color-dark;
+    text-wrap: balance;
+  }
+
+  &-description {
+    max-width: 36em;
+    color: $color-grey;
+  }
+}
+
+
+// ===== Kroki =====
+.lp-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-xs;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media #{$min-sm} {
+    gap: $spacing-sm;
+  }
+
+  @media #{$min-md} {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  &--2,
+  &--4 {
+    @media #{$min-md} {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &--4 {
+    @media #{$min-xl} {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+
+.lp-step {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  padding: $spacing-sm;
+  background: $color-white;
+  @include lp-cut(16px);
+
+  @media #{$min-md} {
+    padding: $spacing-md;
+  }
+
+  &-number {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 8px;
+    background: $color-primary;
+    color: $color-white;
+    font-family: $ff-special;
+    font-weight: $fw-medium;
+    font-size: 24px;
+    line-height: 1;
+    @include lp-cut(10px);
+  }
+
+  &-title {
+    margin-bottom: -4px;
+    color: $color-dark;
+  }
+
+  &-description {
+    color: $color-grey;
+    line-height: 1.55;
+  }
+}
+

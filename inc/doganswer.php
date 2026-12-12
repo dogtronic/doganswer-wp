@@ -29,6 +29,41 @@ function doganswer_demo_phone() {
 }
 
 /**
+ * Nagłówek sekcji: plakietka, H2 i opis (style .lp-head w src/scss/_sections.scss).
+ *
+ * @param array  $section  'badge', 'title', 'description'.
+ * @param string $title_id Atrybut id nagłówka, do aria-labelledby sekcji.
+ */
+function doganswer_section_head( $section, $title_id ) {
+	$badge       = trim( (string) ( $section['badge'] ?? '' ) );
+	$title       = trim( (string) ( $section['title'] ?? '' ) );
+	$description = trim( (string) ( $section['description'] ?? '' ) );
+
+	if ( ! $badge && ! $title && ! $description ) {
+		return;
+	}
+	?>
+	<header class="lp-head">
+		<?php if ( $badge ) : ?>
+			<div class="badge badge--light" data-aos="fade-up">
+				<span class="badge-text"><?php echo esc_html( $badge ); ?></span>
+			</div>
+		<?php endif; ?>
+		<?php if ( $title ) : ?>
+			<h2 id="<?php echo esc_attr( $title_id ); ?>" class="lp-head-title typography--h2" data-remove-orphans data-aos="fade-up">
+				<?php echo esc_html( $title ); ?>
+			</h2>
+		<?php endif; ?>
+		<?php if ( $description ) : ?>
+			<p class="lp-head-description typography--body-lg" data-remove-orphans data-aos="fade-up">
+				<?php echo esc_html( $description ); ?>
+			</p>
+		<?php endif; ?>
+	</header>
+	<?php
+}
+
+/**
  * Pola sekcji „Jak to działa” na stronie głównej.
  */
 function doganswer_acf_how_fields() {
@@ -177,22 +212,22 @@ function doganswer_acf_app_fields() {
 add_action( 'acf/init', 'doganswer_acf_app_fields' );
 
 /**
- * Treści odziedziczone po motywie Doginvoice: blog, słowniczek KSeF, landingi.
- * Doganswer ich nie używa, więc ich adresy zwracają 404 i nie trafiają do mapy
- * witryny. Podstrony (Cennik, Integracje, Box itd.) są wyłączone jako szkice.
+ * Blog jest wyłączony: wpisy i archiwa zwracają 404 i nie trafiają do mapy
+ * witryny. Żeby go włączyć, zwróć tu pustą tablicę i opublikuj stronę Blog
+ * (szablony template-blog.php i single.php zostały w motywie).
  *
  * @return string[]
  */
 function doganswer_disabled_post_types() {
-	return array( 'post', 'ksef_term', 'landing', 'changelog' );
+	return array( 'post' );
 }
 
 function doganswer_disable_inherited_content() {
-	if ( is_admin() || is_preview() ) {
+	$types = doganswer_disabled_post_types();
+
+	if ( ! $types || is_admin() || is_preview() ) {
 		return;
 	}
-
-	$types = doganswer_disabled_post_types();
 
 	if ( is_singular( $types ) || is_post_type_archive( $types ) || is_home() || is_category() || is_tag() || is_author() || is_date() || is_tax() ) {
 		global $wp_query;

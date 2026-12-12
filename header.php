@@ -21,10 +21,8 @@
   <?php // Dwa kroje używane w nagłówku i pierwszym ekranie; adres bez ?ver, taki sam jak w src/scss/_fonts.scss. ?>
   <link rel="preload" as="font" type="font/woff2" crossorigin href="<?php echo esc_url( get_template_directory_uri() . '/src/assets/fonts/Inter_28pt-Regular.woff2' ); ?>" />
   <link rel="preload" as="font" type="font/woff2" crossorigin href="<?php echo esc_url( get_template_directory_uri() . '/src/assets/fonts/Inter_28pt-Medium.woff2' ); ?>" />
-  <?php if ( ! is_page_template( 'page-doginvoice-box.php' ) ) : // Box ich nie używa (por. footer.php) ?>
   <link rel="stylesheet" href="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/swiper-bundle.min.css' ) ); ?>" />
   <link rel="stylesheet" href="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/tippy.css' ) ); ?>" />
-  <?php endif; ?>
   <link rel="stylesheet" href="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/aos.css' ) ); ?>" />
   <script src="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/aos.js' ) ); ?>" defer></script>
   <?php wp_head(); ?>
@@ -46,16 +44,6 @@
           height="35" />
       </a>
 
-      <?php
-      // Landing kampanii z uproszczonym nagłówkiem (inc/landing.php):
-      // zamiast menu, logowania i hamburgera jest tylko główny przycisk.
-      $landing_simple_header = doginvoice_landing_setting('lp_simple_header', true);
-      ?>
-      <?php if ($landing_simple_header) : ?>
-        <div class="site-header-nav-landing">
-          <?php doginvoice_landing_cta_button('naglowek', 'sm'); ?>
-        </div>
-      <?php else : ?>
       <?php
       wp_nav_menu(
         array(
@@ -105,10 +93,8 @@
         <div class="bars" id="bar2"></div>
         <div class="bars" id="bar3"></div>
       </button>
-      <?php endif; ?>
     </nav>
 
-    <?php if (! $landing_simple_header) : ?>
 
     <div
       class="site-header-mobile"
@@ -144,7 +130,6 @@
         </a>
       </div>
     </div>
-    <?php endif; ?>
   </header>
 
   <div data-barba="container" data-barba-namespace="default">

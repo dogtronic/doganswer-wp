@@ -102,23 +102,10 @@ barba.hooks.after(function ({ current, next }) {
     "initHeader",
     "initGsapAnimations",
     "initPricing",
-    "initDemoModal",
     "initCallDemo",
-    "initPromoModal",
-    "initLogosSwiper",
     "initFeaturesSwiper",
-    "initIntegrationsSwiper",
-    "initTestimonialsSwiper",
     "initFaq",
-    "initOfferScenes",
-    "initLandingCountdown",
-    "initLandingSignup",
-    "initFrontMetaEvents",
     "initPostToc",
-    "initGlossary",
-    "initPartnerCalculator",
-    "initPartnerMetaEvents",
-    "initBox",
   ].forEach(function (name) {
     if (typeof window[name] === "function") window[name]();
   });

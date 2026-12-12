@@ -2,7 +2,7 @@
 /**
  * Front page section: Jak to działa (kroki)
  *
- * Wygląd kroków wspólny z landingami (.lp-steps w src/scss/_landing.scss).
+ * Wygląd kroków: .lp-steps w src/scss/_sections.scss.
  * Pola: inc/doganswer.php, doganswer_acf_how_fields().
  *
  * @package doginvoice
@@ -20,7 +20,7 @@ $how_cta_note  = (string) get_field( 'how_cta_note' );
     <!-- ===== JAK TO DZIAŁA ===== -->
     <section id="jak-to-dziala" class="lp-section max-width" aria-labelledby="how-title">
       <?php
-      doginvoice_landing_head(
+      doganswer_section_head(
         array(
           'badge'       => get_field( 'how_badge' ),
           'title'       => get_field( 'how_title' ),

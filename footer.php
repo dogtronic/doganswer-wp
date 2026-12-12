@@ -10,9 +10,9 @@
  * @package doginvoice
  */
 
-// Sekcja CTA nad stopką: strona główna, Cennik, Integracje i landing Doginvoice Box (inne treści).
+// Sekcja CTA nad stopką: tylko strona główna.
 $footer_cta = null;
-if (is_front_page() || is_page_template(array('template-pricing.php', 'template-integrations.php'))) {
+if (is_front_page()) {
   $footer_cta = array(
     'badge'       => 'PRZETESTUJ ZA DARMO',
     'title'       => 'Każdy klient się dodzwoni',
@@ -20,35 +20,7 @@ if (is_front_page() || is_page_template(array('template-pricing.php', 'template-
     'button'      => 'Załóż konto za darmo',
     'url'         => doganswer_app_url('signup'),
     'new_tab'     => false,
-    'track'       => '',
   );
-} elseif (is_page_template('page-doginvoice-box.php')) {
-  $footer_cta = array(
-    'badge'       => 'PRZEDSPRZEDAŻ',
-    'title'       => 'Postaw Box na biurku i słuchaj jak zarabiasz',
-    'description' => 'Zamów Doginvoice Box w przedsprzedaży.',
-    'button'      => 'Zamów Doginvoice Box',
-    // Adres sklepu ustawia page-doginvoice-box.php; bez niego przewijamy do sekcji #kup.
-    'url'         => get_query_var('box_buy_url', '#kup'),
-    'new_tab'     => false,
-    'track'       => 'stopka', // Box_Order_Click: src/js/box.js
-  );
-} elseif (is_singular('landing')) {
-  // Landing kampanii: treść z zakładki „Zakończenie”, przycisk wspólny dla całej strony.
-  $landing_cta = doginvoice_landing_cta();
-  $footer_cta  = array(
-    'badge'       => (string) get_field('lp_final_badge'),
-    'title'       => (string) get_field('lp_final_title'),
-    'description' => (string) get_field('lp_final_description'),
-    'button'      => $landing_cta['label'],
-    'url'         => $landing_cta['url'],
-    'new_tab'     => $landing_cta['new_tab'],
-    'track'       => '',
-    'landing'     => true,
-  );
-  if ('' === $footer_cta['title']) {
-    $footer_cta = null;
-  }
 }
 ?>
 <footer class="footer">
@@ -75,8 +47,6 @@ if (is_front_page() || is_page_template(array('template-pricing.php', 'template-
       <a
         href="<?php echo esc_url($footer_cta['url']); ?>"
         <?php echo $footer_cta['new_tab'] ? 'target="_blank"' : ''; ?>
-        <?php echo $footer_cta['track'] ? 'data-box-order="' . esc_attr($footer_cta['track']) . '"' : ''; ?>
-        <?php echo ! empty($footer_cta['landing']) ? 'data-lp-cta="zakonczenie"' : ''; ?>
         class="footer-section-button btn"
         size="bg"
         color="green">
@@ -315,54 +285,21 @@ $organization_schema = array(
 
 
 
-<?php
-// Landing Doginvoice Box nie używa sliderów, Lottie, tooltipów, cennika ani
-// modali, więc ładuje tylko część skryptów. Flaga __lightScripts wyłącza
-// wtedy przejścia Barby (src/js/page-transitions.js): wyjście z Boxa to
-// zwykłe przeładowanie, dzięki czemu kolejna strona dostaje komplet skryptów.
-$light_scripts = is_page_template( 'page-doginvoice-box.php' );
-if ( $light_scripts ) :
-?>
-<script>window.__lightScripts = true;</script>
-<?php elseif ( doginvoice_landing_setting( 'lp_simple_header', true ) ) : ?>
-<?php // Landing z uproszczonym nagłówkiem: Barba podmienia tylko treść, więc po
-      // przejściu na inną stronę nagłówek zostałby bez menu. Stąd zwykłe przeładowanie. ?>
-<script>window.__noPageTransitions = true;</script>
-<?php endif; ?>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/gsap.min.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/barba.umd.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/page-transitions.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/index.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/header.js' ) ); ?>" defer></script>
-<?php if ( ! $light_scripts ) : ?>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/popper.min.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/tippy.umd.min.js' ) ); ?>" defer></script>
-<?php endif; ?>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/ScrollTrigger.min.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/gsap-animations.js' ) ); ?>" defer></script>
-<?php if ( ! $light_scripts ) : ?>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/swiper-bundle.min.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/pricing.js' ) ); ?>" defer></script>
-<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/demo-modal.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/call-demo.js' ) ); ?>" defer></script>
-<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/promo-modal.js' ) ); ?>" defer></script>
-<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/logos-swiper.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/features-swiper.js' ) ); ?>" defer></script>
-<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/integrations-swiper.js' ) ); ?>" defer></script>
-<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/testimonials-swiper.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/faq.js' ) ); ?>" defer></script>
-<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/offer-scenes.js' ) ); ?>" defer></script>
-<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/landing-countdown.js' ) ); ?>" defer></script>
-<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/landing-signup.js' ) ); ?>" defer></script>
-<?php endif; ?>
-<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/front-meta-events.js' ) ); ?>" defer></script>
-<?php if ( ! $light_scripts ) : ?>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/post-toc.js' ) ); ?>" defer></script>
-<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/glossary.js' ) ); ?>" defer></script>
-<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/partner-calculator.js' ) ); ?>" defer></script>
-<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/partner-meta-events.js' ) ); ?>" defer></script>
-<?php endif; ?>
-<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/box.js' ) ); ?>" defer></script>
 <?php wp_footer(); ?>
 
 </div> <!-- data-barba="container" data-barba-namespace="default" -->

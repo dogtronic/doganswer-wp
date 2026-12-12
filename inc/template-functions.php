@@ -24,23 +24,10 @@ function doginvoice_body_classes( $classes ) {
 
 	// Ta sama stopka co na stronach tekstowych: bez ciemnego tła,
 	// panel leży na beżu strony.
-	// Wyjątek: landing DogInvoice Box ma sekcję CTA nad stopką, więc dostaje
-	// ciemną stopkę jak strona główna.
 	if ( is_404() ) {
 		$classes[] = 'page-404';
-	} elseif ( is_page_template( 'page-doginvoice-box.php' ) ) {
-		$classes[] = 'page-box';
-	} elseif ( is_page_template( array( 'template-pricing.php', 'template-integrations.php' ) ) ) {
-		// Podstrony Cennik i Integracje kończą się sekcją FAQ jak strona główna,
-		// więc mają jej ciemną stopkę.
-		$classes[] = 'page-subpage';
-	} elseif ( ( is_page() && ! is_front_page() ) || is_singular( array( 'post', 'ksef_term' ) ) || is_post_type_archive( 'ksef_term' ) ) {
+	} elseif ( ( is_page() && ! is_front_page() ) || is_singular( 'post' ) ) {
 		$classes[] = 'page-text';
-	}
-
-	// Pasek przedsprzedaży Boxa nad nagłówkiem (header.php, _header.scss).
-	if ( doginvoice_box_bar_visible() ) {
-		$classes[] = 'has-box-bar';
 	}
 
 	return $classes;
@@ -58,7 +45,7 @@ function doginvoice_pingback_header() {
 add_action( 'wp_head', 'doginvoice_pingback_header' );
 
 /**
- * Allow SVG uploads (needed for the "Dlaczego DogInvoice?" icon fields).
+ * Allow SVG uploads (needed for the section icon fields).
  *
  * WordPress blocks SVG uploads by default since a malicious SVG can carry
  * embedded scripts. Restricting this to manage_options keeps that risk
@@ -123,7 +110,7 @@ add_filter( 'wpcf7_spam', 'doginvoice_cf7_honeypot_spam_check', 10, 2 );
  * bez tego parametru przeglądarka i Cloudflare trzymają starą wersję pliku
  * przez kilka godzin po wdrożeniu.
  *
- * @param string $path Ścieżka względem katalogu motywu, np. '/src/js/box.js'.
+ * @param string $path Ścieżka względem katalogu motywu, np. '/src/js/faq.js'.
  * @return string
  */
 function doginvoice_asset_url( $path ) {

@@ -1,21 +1,7 @@
 <?php
 /**
- * The template for displaying the front page
- *
- * front-page.php takes priority over home.php / index.php for the site
- * root, so this template renders the homepage's main content regardless
- * of the "Your homepage displays" setting in Settings > Reading. The
- * surrounding <head>/header and footer/scripts live in header.php and
- * footer.php so they can be shared with the other page templates.
- *
- * Each section below is its own file in template-parts/front-page/ so
- * sections can be edited independently; every part fetches its own ACF
- * fields via get_field().
- *
- * Strona główna Doganswer. Sekcje z szablonu Doginvoice, których tu nie ma
- * (loga, oferta, płatności, integracje, opinie, „Nie jesteśmy anonimowi”, blog,
- * modale), zostały
- * w template-parts/front-page/ i można je dopisać z powrotem.
+ * Strona główna Doganswer. Kolejność sekcji musi zgadzać się z zakładkami
+ * w doginvoice_acf_front_tabs() (inc/acf-fields.php).
  *
  * @package doginvoice
  */
