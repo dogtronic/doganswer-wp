@@ -264,3 +264,31 @@
     }
   }
 }
+
+// Poprawki, które wcześniej były w „Dodatkowym CSS” Personalizatora. Tamte
+// ustawienia WordPress trzyma osobno dla każdego katalogu motywu, więc po
+// wgraniu motywu pod inną nazwą znikały.
+.hero-content {
+  max-width: 990px;
+}
+
+.hero-middle-text,
+.hero-middle-caption {
+  opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+  .hero-middle-text,
+  .hero-middle-caption {
+    font-size: 14px;
+  }
+
+  .typography--h1 {
+    font-size: 28px;
+  }
+
+  .hero-content-subtitle {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

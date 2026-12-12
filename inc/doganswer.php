@@ -245,3 +245,24 @@ add_filter( 'wpseo_sitemap_exclude_post_type', 'doganswer_sitemap_exclude_post_t
 
 add_filter( 'wpseo_sitemap_exclude_taxonomy', '__return_true' );
 add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array' );
+
+/**
+ * Przypisanie menu do miejsc w motywie WordPress zapisuje osobno dla każdego
+ * katalogu motywu. Motyw powstał w katalogu doginvoice-wp, a na serwerze działa
+ * pod inną nazwą, więc bez tego nagłówek i stopka zostają bez menu. Gdy miejsce
+ * „menu-1” jest puste, przejmujemy przypisanie zapisane dla doginvoice-wp.
+ */
+function doganswer_inherit_menu_locations() {
+	$locations = get_theme_mod( 'nav_menu_locations' );
+
+	if ( ! empty( $locations['menu-1'] ) ) {
+		return;
+	}
+
+	$previous = get_option( 'theme_mods_doginvoice-wp' );
+
+	if ( is_array( $previous ) && ! empty( $previous['nav_menu_locations']['menu-1'] ) ) {
+		set_theme_mod( 'nav_menu_locations', $previous['nav_menu_locations'] );
+	}
+}
+add_action( 'init', 'doganswer_inherit_menu_locations' );
