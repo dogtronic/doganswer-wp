@@ -297,6 +297,7 @@ $organization_schema = array(
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/vendor/swiper-bundle.min.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/pricing.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/call-demo.js' ) ); ?>" defer></script>
+<script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/tracking.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/features-swiper.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/faq.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( doginvoice_asset_url( '/src/js/post-toc.js' ) ); ?>" defer></script>
